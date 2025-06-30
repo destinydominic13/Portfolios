@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front-End Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for elements that need more styling than Tailwind provides */
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        #uploadModal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .modal-hidden {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+        .modal-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-indigo-600">DestinyPortfolio</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-indigo-600">Home</a>
+                    <a href="#projects" class="text-gray-700 hover:text-indigo-600">Projects</a>
+                    <a href="#skills" class="text-gray-700 hover:text-indigo-600">Skills</a>
+                    <a href="#contact" class="text-gray-700 hover:text-indigo-600">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Home</a>
+                <a href="#projects" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Projects</a>
+                <a href="#skills" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Skills</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 px-4 bg-gradient-to-r from-indigo-50 to-blue-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Hi, I'm <span class="text-indigo-600">Destiny Dominic</span></h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-6">Front-End Developer</h2>
+                    <p class="text-gray-600 mb-8 text-lg">I create beautiful, responsive websites with modern technologies. Let's build something amazing together!</p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium">Hire Me</a>
+                        <a href="#projects" class="border border-indigo-600 text-indigo-600 hover:bg-indigo-50 px-6 py-3 rounded-lg font-medium">View Work</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 bg-indigo-100 rounded-full overflow-hidden shadow-xl">
+                            <img src="WhatsApp Image 2025-06-30 at 11.21.45_ef715b9d.jpg" 
+                                 alt="Developer" class="w-full h-full object-cover">
+                        </div>  
+                        <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-lg shadow-md">
+                            <p class="font-bold text-indigo-600">2+ Years</p>
+                            <p class="text-gray-600 text-sm">Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">My Projects</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Here are some of my recent projects. I'm constantly working on new ideas and improving my skills.</p>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <button id="addProjectBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-medium flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Add Project
+                </button>
+            </div>
+            
+            <div id="projectsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project cards will be added here dynamically -->
+                 <div class="project-card bg-white rounded-lg overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="img1.jpg" 
+                             alt="Taskpro" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Taskpro</h3>
+                        <p class="text-gray-600 mb-4">A Local Job Connect that help non-certified and certified workers for gain jobs</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">HTML5</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">JS</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">Tailwind</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="https://taskpro-go.onrender.com/home" class="text-indigo-600 hover:text-indigo-800"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <!-- <a href="#" class="text-gray-600 hover:text-gray-800"><i class="fab fa-github"></i> Code</a> -->
+                        </div>
+                    </div>
+                </div> 
+<!--                 
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
+                             alt="Travel App" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Travel Planner App</h3>
+                        <p class="text-gray-600 mb-4">An interactive travel planning application with itinerary builder, destination guides, and booking integration.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">Vue.js</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">Firebase</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">Mapbox</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-indigo-600 hover:text-indigo-800"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <a href="#" class="text-gray-600 hover:text-gray-800"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div> -->
+                
+                <!-- <div class="project-card bg-white rounded-lg overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1636&q=80" 
+                             alt="Recipe Finder" class="w-full h-full object-cover">
+                    </div> -->
+                    <!-- <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Recipe Finder</h3>
+                        <p class="text-gray-600 mb-4">A web application that helps users discover recipes based on available ingredients and dietary preferences.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">API</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">CSS3</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-indigo-600 hover:text-indigo-800"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <a href="#" class="text-gray-600 hover:text-gray-800"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">My Skills</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">I've worked with a variety of technologies in the web development world. Here are my core competencies.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Front-End Development</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">HTML5 & CSS3</span>
+                                <span class="text-gray-500">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">JavaScript</span>
+                                <span class="text-gray-500">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">React</span>
+                                <span class="text-gray-500">60%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 55%"></div>
+                            </div>
+                        </div>
+                        <!-- <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Vue.js</span>
+                                <span class="text-gray-500">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 80%"></div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Other Skills</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">UI/UX Design</span>
+                                <span class="text-gray-500">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Responsive Design</span>
+                                <span class="text-gray-500">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <!-- <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Git & Version Control</span>
+                                <span class="text-gray-500">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 90%"></div>
+                            </div>
+                        </div> -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Testing & Debugging</span>
+                                <span class="text-gray-500">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full skill-bar">
+                                <div class="bg-indigo-600 skill-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">Tools & Technologies</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-html5 text-3xl text-orange-500 mr-3"></i>
+                        <span>HTML5</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-css3-alt text-3xl text-blue-500 mr-3"></i>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-js text-3xl text-yellow-500 mr-3"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-react text-3xl text-blue-400 mr-3"></i>
+                        <span>React</span>
+                    </div>
+                    <!-- <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-vuejs text-3xl text-green-500 mr-3"></i>
+                        <span>Vue.js</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-git-alt text-3xl text-orange-600 mr-3"></i>
+                        <span>Git</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-figma text-3xl text-purple-500 mr-3"></i>
+                        <span>Figma</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center">
+                        <i class="fab fa-npm text-3xl text-red-500 mr-3"></i>
+                        <span>npm</span>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Have a project in mind or want to discuss potential opportunities? Feel free to reach out!</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required></textarea>
+                        </div>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium w-full">Send Message</button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-gray-50 p-6 rounded-lg h-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Email</h4>
+                                    <p class="text-gray-600">destiny@ihifix.sch.ng</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Phone</h4>
+                                    <p class="text-gray-600">+2349063371999</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Location</h4>
+                                    <p class="text-gray-600">Kaduna State</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium text-gray-800 mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-gray-200 hover:bg-indigo-100 p-3 rounded-full text-gray-700 hover:text-indigo-600">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 hover:bg-indigo-100 p-3 rounded-full text-gray-700 hover:text-indigo-600">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 hover:bg-indigo-100 p-3 rounded-full text-gray-700 hover:text-indigo-600">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 hover:bg-indigo-100 p-3 rounded-full text-gray-700 hover:text-indigo-600">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-xl font-bold text-indigo-400">DevPortfolio</span>
+                    <p class="text-gray-400 mt-2">Creating beautiful digital experiences.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-400 hover:text-white">Home</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white">Projects</a>
+                    <a href="#skills" class="text-gray-400 hover:text-white">Skills</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white">Contact</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 DevPortfolio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Project Modal -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-20 modal-hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Add New Project</h3>
+                    <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="projectForm" class="space-y-4">
+                    <div>
+                        <label for="projectTitle" class="block text-gray-700 mb-2">Project Title</label>
+                        <input type="text" id="projectTitle" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label for="projectDescription" class="block text-gray-700 mb-2">Description</label>
+                        <textarea id="projectDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="projectImage" class="block text-gray-700 mb-2">Project Image (URL)</label>
+                        <input type="url" id="projectImage" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label for="projectTags" class="block text-gray-700 mb-2">Technologies (comma separated)</label>
+                        <input type="text" id="projectTags" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="React, Tailwind, Firebase" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="projectLiveLink" class="block text-gray-700 mb-2">Live Link</label>
+                            <input type="url" id="projectLiveLink" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="projectCodeLink" class="block text-gray-700 mb-2">Code Link</label>
+                            <input type="url" id="projectCodeLink" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-medium w-full">Add Project</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden flex items-center">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toastMessage">Project added successfully!</span>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Project modal functionality
+        const addProjectBtn = document.getElementById('addProjectBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const uploadModal = document.getElementById('uploadModal');
+        const projectForm = document.getElementById('projectForm');
+        const projectsContainer = document.getElementById('projectsContainer');
+        const successToast = document.getElementById('successToast');
+        
+        addProjectBtn.addEventListener('click', () => {
+            uploadModal.classList.remove('modal-hidden');
+            uploadModal.classList.add('modal-visible');
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            uploadModal.classList.remove('modal-visible');
+            uploadModal.classList.add('modal-hidden');
+        });
+        
+        // Close modal when clicking outside
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) {
+                uploadModal.classList.remove('modal-visible');
+                uploadModal.classList.add('modal-hidden');
+            }
+        });
+        
+        // Handle project form submission
+        projectForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const title = document.getElementById('projectTitle').value;
+            const description = document.getElementById('projectDescription').value;
+            const imageUrl = document.getElementById('projectImage').value;
+            const tags = document.getElementById('projectTags').value.split(',').map(tag => tag.trim());
+            const liveLink = document.getElementById('projectLiveLink').value;
+            const codeLink = document.getElementById('projectCodeLink').value;
+            
+            // Create new project card
+            const projectCard = document.createElement('div');
+            projectCard.className = 'project-card bg-white rounded-lg overflow-hidden shadow-md border border-gray-100';
+            projectCard.innerHTML = `
+                <div class="h-48 overflow-hidden">
+                    <img src="${imageUrl}" 
+                         alt="${title}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">${title}</h3>
+                    <p class="text-gray-600 mb-4">${description}</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        ${tags.map(tag => `<span class="bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full">${tag}</span>`).join('')}
+                    </div>
+                    <div class="flex space-x-3">
+                        ${liveLink ? `<a href="${liveLink}" target="_blank" class="text-indigo-600 hover:text-indigo-800"><i class="fas fa-external-link-alt"></i> Live</a>` : ''}
+                        ${codeLink ? `<a href="${codeLink}" target="_blank" class="text-gray-600 hover:text-gray-800"><i class="fab fa-github"></i> Code</a>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            // Add to the beginning of projects container
+            projectsContainer.prepend(projectCard);
+            
+            // Close modal
+            uploadModal.classList.remove('modal-visible');
+            uploadModal.classList.add('modal-hidden');
+            
+            // Reset form
+            projectForm.reset();
+            
+            // Show success toast
+            successToast.classList.remove('hidden');
+            setTimeout(() => {
+                successToast.classList.add('hidden');
+            }, 3000);
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            console.log('Contact form submitted:', { name, email, subject, message });
+            
+            // Show success message
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = 'Message sent successfully!';
+            successToast.classList.remove('hidden');
+            successToast.classList.remove('bg-green-500');
+            successToast.classList.add('bg-indigo-600');
+            
+            setTimeout(() => {
+                successToast.classList.add('hidden');
+                successToast.classList.remove('bg-indigo-600');
+                successToast.classList.add('bg-green-500');
+            }, 3000);
+            
+            // Reset form
+            contactForm.reset();
+        });
+    </script>
+<!-- <p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=Destiny1235/destiny-portfolio" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body> -->
+</html>
